@@ -11,10 +11,10 @@
 
 ## Phase 1 — Google Calendar Integration
 
-- [ ] Configure Google OAuth
-- [ ] Authenticate with Google Calendar
-- [ ] List upcoming events
-- [ ] Create an event without using an LLM
+- [x] Configure Google OAuth
+- [x] Authenticate with Google Calendar
+- [x] List upcoming events
+- [x] Create an event without using an LLM
 
 ## Phase 2 — Structured LLM Output
 
