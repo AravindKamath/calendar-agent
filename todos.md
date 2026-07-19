@@ -18,10 +18,10 @@
 
 ## Phase 2 — Structured LLM Output
 
-- [ ] Connect to the OpenAI API
-- [ ] Create Pydantic schemas
-- [ ] Extract structured event data from natural language
-- [ ] Handle missing information
+- [x] Connect to the Gemini API
+- [x] Create Pydantic schemas
+- [x] Extract structured event data from natural language
+- [x] Handle missing information
 
 ## Phase 3 — Calendar Tools
 

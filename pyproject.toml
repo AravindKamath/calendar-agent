@@ -8,7 +8,7 @@ dependencies = [
     "google-api-python-client>=2.198.0",
     "google-auth-httplib2>=0.4.0",
     "google-auth-oauthlib>=1.4.0",
-    "openai>=2.44.0",
+    "google-genai>=2.10.0",
     "pydantic>=2.13.4",
     "python-dotenv>=1.2.2",
 ]
@@ -22,3 +22,14 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/calendar_agent"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+markers = [
+    "live: tests that call the real Gemini API (costs quota); run explicitly with -m live",
+]
+addopts = "-m 'not live'"
