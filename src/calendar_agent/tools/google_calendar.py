@@ -62,19 +62,24 @@ def get_calendar_service():
     return build("calendar", "v3", credentials=get_credentials())
 
 
-def list_upcoming_events(service, max_results: int = 10) -> list[dict]:
-    now = datetime.now(ZoneInfo(config.APP_TIMEZONE)).isoformat()
-    result = (
-        service.events()
-        .list(
-            calendarId="primary",
-            timeMin=now,
-            maxResults=max_results,
-            singleEvents=True,
-            orderBy="startTime",
-        )
-        .execute()
-    )
+def list_events(
+    service,
+    time_min: datetime | None = None,
+    time_max: datetime | None = None,
+    max_results: int = 10,
+) -> list[dict]:
+    resolved_time_min = time_min or datetime.now(ZoneInfo(config.APP_TIMEZONE))
+    params = {
+        "calendarId": "primary",
+        "timeMin": resolved_time_min.isoformat(),
+        "maxResults": max_results,
+        "singleEvents": True,
+        "orderBy": "startTime",
+    }
+    if time_max is not None:
+        params["timeMax"] = time_max.isoformat()
+
+    result = service.events().list(**params).execute()
     return result.get("items", [])
 
 

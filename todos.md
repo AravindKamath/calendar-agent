@@ -25,10 +25,10 @@
 
 ## Phase 3 — Calendar Tools
 
-- [ ] Create event tool
-- [ ] List events tool
-- [ ] Update event tool
-- [ ] Delete event tool
+- [x] Create event tool
+- [x] List events tool
+- [ ] Update event tool (implemented + unit-tested; live E2E confirmation pending -- blocked on daily Gemini quota)
+- [ ] Delete event tool (implemented; live E2E confirmation pending -- blocked on daily Gemini quota)
 
 ## Phase 4 — Agent and Routing
 
