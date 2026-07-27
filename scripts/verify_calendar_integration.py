@@ -19,7 +19,7 @@ from calendar_agent.tools.google_calendar import (
     create_event,
     delete_event,
     get_calendar_service,
-    list_upcoming_events,
+    list_events,
     update_event,
 )
 
@@ -30,7 +30,7 @@ def main() -> None:
     print("   OK")
 
     print("2. Listing upcoming events...")
-    upcoming = list_upcoming_events(service, max_results=10)
+    upcoming = list_events(service, max_results=10)
     print(f"   Found {len(upcoming)} upcoming event(s)")
 
     tz = ZoneInfo(config.APP_TIMEZONE)

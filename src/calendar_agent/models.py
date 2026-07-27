@@ -36,6 +36,12 @@ class ExtractedEventDetails(BaseModel):
     start_datetime: str | None = None
     end_datetime: str | None = None
     duration_minutes: int | None = None
+    # UPDATE_EVENT changes only: a bare "HH:MM:SS" time when the user
+    # gave a new time but no new date (e.g. "move it to 8 PM") -- Gemini
+    # has no Calendar access, so it cannot know what date the existing
+    # event is on. The router resolves this against the matched event's
+    # real date after identifying it.
+    new_time_of_day: str | None = None
 
 
 class ExtractedTargetEvent(BaseModel):
@@ -79,6 +85,7 @@ class ValidatedEventChanges(BaseModel):
     title: str | None = None
     start: datetime | None = None
     end: datetime | None = None
+    new_time_of_day: time | None = None
 
 
 class ValidatedDateRange(BaseModel):

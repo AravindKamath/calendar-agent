@@ -199,14 +199,25 @@ def _validate_changes(
     start_raw = None if _flagged(reported_missing, "start") else details.start_datetime
     end_raw = None if _flagged(reported_missing, "end") else details.end_datetime
     duration = None if _flagged(reported_missing, "duration") else details.duration_minutes
+    new_time_of_day_raw = (
+        None if _flagged(reported_missing, "time_of_day") else details.new_time_of_day
+    )
 
     start = _parse_datetime(start_raw, tz=tz)
     end = _parse_datetime(end_raw, tz=tz)
     if end is None and duration is not None and start is not None:
         end = start + timedelta(minutes=duration)
+    new_time_of_day = _parse_time(new_time_of_day_raw)
 
-    result = ValidatedEventChanges(title=title, start=start, end=end)
-    if result.title is None and result.start is None and result.end is None:
+    result = ValidatedEventChanges(
+        title=title, start=start, end=end, new_time_of_day=new_time_of_day
+    )
+    if (
+        result.title is None
+        and result.start is None
+        and result.end is None
+        and result.new_time_of_day is None
+    ):
         return None, ["changes"]
 
     return result, []

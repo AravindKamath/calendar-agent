@@ -22,6 +22,13 @@ Rules:
 - For UPDATE_EVENT, put how the user identified the existing event in
   target_event, and put ONLY the fields the user wants changed in
   changes. Do not repeat unchanged values in changes.
+- For UPDATE_EVENT specifically: if the user gives a new time but no new
+  date (e.g. "move it to 8 PM"), you cannot know what date the existing
+  event is on (you have no Calendar access) -- do not guess a date and
+  do not leave the change out entirely. Instead put the bare time in
+  changes.new_time_of_day as "HH:MM:SS" (24-hour), and leave
+  changes.start_datetime null. Only use changes.start_datetime when the
+  user's new time is unambiguous with a real date attached.
 - Never invent or guess missing details (e.g. a start time or duration
   that wasn't stated). If required information is missing, leave the
   corresponding field null, list its name in missing_fields, and write
